@@ -1,0 +1,45 @@
+<div class="card p-4">
+  <h2 class="mb-4">Cadastrar Novo Livro</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    
+    <p-floatlabel>
+      <input pInputText id="titulo" formControlName="titulo" class="w-full" />
+      <label for="titulo">Título *</label>
+    </p-floatlabel>
+
+    <p-floatlabel>
+      <input pInputText id="autor" formControlName="autor" class="w-full" />
+      <label for="autor">Autor *</label>
+    </p-floatlabel>
+
+    <div class="flex gap-4">
+      <p-floatlabel class="flex-1">
+        <input pInputText type="number" id="ano_publicacao" formControlName="ano_publicacao" class="w-full" />
+        <label for="ano_publicacao">Ano</label>
+      </p-floatlabel>
+
+      <p-floatlabel class="flex-1">
+        <input pInputText id="edicao" formControlName="edicao" class="w-full" />
+        <label for="edicao">Edição</label>
+      </p-floatlabel>
+    </div>
+
+    <p-floatlabel>
+      <textarea pInputTextarea id="descricao" formControlName="descricao" rows="3" class="w-full"></textarea>
+      <label for="descricao">Descrição / Sinopse</label>
+    </p-floatlabel>
+    
+    <div class="flex flex-col gap-2">
+      <label class="font-semibold">Foto da Capa</label>
+      <p-fileUpload 
+        mode="basic" 
+        chooseLabel="Selecionar Imagem" 
+        accept="image/*" 
+        [maxFileSize]="2000000" 
+        (onSelect)="onFileSelect($event)">
+      </p-fileUpload>
+    </div>
+
+    <p-button type="submit" label="Salvar Livro" [disabled]="form.invalid || loading()"></p-button>
+  </form>
+</div>

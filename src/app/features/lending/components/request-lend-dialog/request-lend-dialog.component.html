@@ -1,0 +1,16 @@
+<p-dialog header="Solicitar Livro" [(visible)]="visible" [modal]="true" [style]="{ width: '25rem' }" (onHide)="fechar()">
+  <div class="flex flex-col gap-3 mb-4 mt-2">
+    <span class="text-surface-500">Combine os detalhes de retirada com o proprietário:</span>
+    <textarea 
+      pInputTextarea 
+      rows="4" 
+      [(ngModel)]="notas" 
+      placeholder="Ex: Podemos nos encontrar no café da universidade amanhã?"
+      class="w-full">
+    </textarea>
+  </div>
+  <ng-template pTemplate="footer">
+    <p-button label="Cancelar" icon="pi pi-times" [text]="true" severity="secondary" (onClick)="fechar()"></p-button>
+    <p-button label="Enviar Pedido" icon="pi pi-check" (onClick)="confirmar()" [disabled]="!notas.trim()"></p-button>
+  </ng-template>
+</p-dialog>

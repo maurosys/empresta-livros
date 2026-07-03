@@ -1,0 +1,78 @@
+<div class="min-h-screen bg-surface-50 text-surface-900 flex flex-col">
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-surface-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex">
+          <div class="flex-shrink-0 flex items-center gap-2 text-primary-500 font-bold text-xl cursor-pointer" routerLink="/">
+            <i class="pi pi-book text-2xl"></i>
+            <span>Empresta Livros</span>
+          </div>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden sm:flex sm:items-center sm:space-x-8">
+          <a routerLink="/" routerLinkActive="text-primary-500 border-primary-500" [routerLinkActiveOptions]="{exact: true}" class="border-transparent text-surface-500 hover:text-surface-700 hover:border-surface-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+            Acervo
+          </a>
+          <a routerLink="/cadastrar" routerLinkActive="text-primary-500 border-primary-500" class="border-transparent text-surface-500 hover:text-surface-700 hover:border-surface-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+            Cadastrar Livro
+          </a>
+          <a routerLink="/emprestimos" routerLinkActive="text-primary-500 border-primary-500" class="border-transparent text-surface-500 hover:text-surface-700 hover:border-surface-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+            Meus Empréstimos
+          </a>
+        </div>
+
+        <!-- Desktop Profile & Logout -->
+        <div class="hidden sm:flex sm:items-center gap-4">
+          @if (profile()) {
+            <span class="text-sm font-semibold text-surface-700">Olá, {{ profile()?.nome }}</span>
+          }
+          <button (click)="logout()" class="p-2 text-surface-500 hover:text-red-500 transition-colors" title="Sair">
+            <i class="pi pi-sign-out text-xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="flex items-center sm:hidden">
+          <button type="button" (click)="toggleMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-surface-400 hover:text-surface-500 hover:bg-surface-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500">
+            <span class="sr-only">Abrir menu</span>
+            <i class="pi" [ngClass]="isMenuOpen ? 'pi-times' : 'pi-bars'" style="font-size: 1.5rem"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    @if (isMenuOpen) {
+      <div class="sm:hidden bg-white border-t border-surface-200">
+        <div class="pt-2 pb-3 space-y-1">
+          <a routerLink="/" routerLinkActive="bg-primary-50 border-primary-500 text-primary-700" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()" class="border-transparent text-surface-600 hover:bg-surface-50 hover:border-surface-300 hover:text-surface-800 block pl-3 pr-4 py-2 border-l-4 text-base font-medium transition-colors">
+            Acervo
+          </a>
+          <a routerLink="/cadastrar" routerLinkActive="bg-primary-50 border-primary-500 text-primary-700" (click)="closeMenu()" class="border-transparent text-surface-600 hover:bg-surface-50 hover:border-surface-300 hover:text-surface-800 block pl-3 pr-4 py-2 border-l-4 text-base font-medium transition-colors">
+            Cadastrar Livro
+          </a>
+          <a routerLink="/emprestimos" routerLinkActive="bg-primary-50 border-primary-500 text-primary-700" (click)="closeMenu()" class="border-transparent text-surface-600 hover:bg-surface-50 hover:border-surface-300 hover:text-surface-800 block pl-3 pr-4 py-2 border-l-4 text-base font-medium transition-colors">
+            Meus Empréstimos
+          </a>
+          
+          <!-- Mobile Profile / Logout -->
+          <div class="border-t border-surface-200 mt-2 pt-2">
+            @if (profile()) {
+              <div class="px-4 py-2 text-base font-semibold text-surface-700">Olá, {{ profile()?.nome }}</div>
+            }
+            <button (click)="logout()" class="w-full text-left border-transparent text-red-600 hover:bg-red-50 hover:border-red-300 block pl-3 pr-4 py-2 border-l-4 text-base font-medium transition-colors">
+              <i class="pi pi-sign-out mr-2"></i> Sair
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>
